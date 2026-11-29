@@ -7,7 +7,7 @@
 
 **Report issues. Track progress. Build a better campus.**
 
-A modern, responsive campus complaint management system built with **PHP, MySQL, HTML, CSS, and JavaScript**.
+A modern, responsive campus complaint management system built with **plain PHP (PDO), MySQL, HTML, CSS, and JavaScript** for XAMPP.
 
 <p>
   <img src="https://img.shields.io/badge/PHP-8%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
@@ -18,10 +18,10 @@ A modern, responsive campus complaint management system built with **PHP, MySQL,
 </p>
 
 <a href="#-features">Features</a> ·
-<a href="#-screens-and-workflow">Workflow</a> ·
 <a href="#-getting-started">Getting Started</a> ·
-<a href="#-project-structure">Structure</a> ·
-<a href="#-security-notes">Security</a>
+<a href="#-demo-credentials">Demo Credentials</a> ·
+<a href="#-configuration">Configuration</a> ·
+<a href="#-project-structure">Structure</a>
 
 </div>
 
@@ -29,214 +29,114 @@ A modern, responsive campus complaint management system built with **PHP, MySQL,
 
 ## ✨ About the Project
 
-CampusCare makes it easier for students to report campus problems and follow their resolution from submission to completion. Administrators can review incoming complaints, assign teams, update statuses, and keep work organized from one place.
-
-> 💡 **Project goal:** Make campus issue reporting transparent, trackable, and easy to use on any device.
+CampusCare makes it easier for students to report campus problems, link issues to campus assets, and follow resolution from submission through verification. Staff members manage their assigned repair queue, and administrators triage priorities, assign staff, monitor SLA overdue alerts, and track asset health.
 
 ## 🚀 Features
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
 ### 🎓 Student Experience
-- 🔐 Student authentication
-- 📝 Submit campus complaints
-- 🗂️ Choose a complaint category
-- 📍 Add building, room, or area details
-- 🖼️ Attach an issue photo
-- 🔎 Search and filter personal complaints
-- 🧭 Track complaint status and timeline
-- 📱 Responsive mobile-friendly interface
+- 🔐 Self-registration restricted to the configured college email domain (`register.php`) and dedicated student sign-in (`login.php`)
+- 🏛️ Browse campus facilities (`facilities.php`) with search, type filter, and "Available only" filter
+- 📝 Submit campus complaints with category, optional campus facility (auto-fills location), optional linked campus asset, and image upload
+- 🧭 5-stage progress tracking (`Pending → Assigned → In Progress → Resolved → Verified`) with activity timeline and mini-stepper
+- ⭐ Verify resolved complaints with a 1–5 star rating and feedback, or reopen with a reason if not fixed
+- 🔒 Anonymous reporting: only the student who filed a complaint sees their own name/email; admin, staff, and other students see `Anonymous #XXXX`
+- 🔔 In-app notification bell and full notification history
 
-</td>
-<td width="50%" valign="top">
+### 🧰 Staff Portal
+- 🔐 Dedicated staff sign-in (`staff_login.php`)
+- ⚒️ Assigned work queue (`staff.php`) showing priority, linked facility/asset details, and status controls (`In Progress` / `Resolved`) with work notes
+- 🔒 Resolved complaints are locked from staff/admin edits; only the reporting student can reopen them
+- 🛠️ Option to auto-log an asset maintenance record when resolving a linked complaint
 
-### 🛠️ Admin Operations
-- 📊 Dashboard with complaint statistics
-- 📋 View and manage all complaints
-- 🔍 Search by complaint details
-- 🧰 Filter by category and status
-- 👥 Assign complaints to a team/person
-- 🔄 Update complaint status
-- 🗒️ Add internal or resolution notes
-- ✅ Follow issues through resolution
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🎨 Modern UI
-- ☀️🌙 Light and dark themes
-- 💾 Theme preference saved in the browser
-- 🧩 Consistent cards, forms, and status badges
-- 💬 Toast notifications and validation feedback
-- ✨ Subtle hover and focus interactions
-- ♿ Reduced-motion support
-
-</td>
-<td width="50%" valign="top">
-
-### ⚙️ Technical
-- 🐘 PHP backend
-- 🐬 MySQL database
-- 🛡️ Password hashing and session-based login
-- 📤 Image upload support
-- 🧱 Shared reusable layout components
-- 🧭 Role-aware navigation
-- 🖥️ Designed to run locally with XAMPP
-
-</td>
-</tr>
-</table>
-
-## 🔁 Screens and Workflow
-
-```mermaid
-flowchart TD
-    A[Student logs in] --> B[Submit campus complaint]
-    B --> C[Complaint saved in MySQL]
-    C --> D[Admin reviews complaint]
-    D --> E[Assign team and update status]
-    E --> F[Student tracks progress]
-    F --> G{Resolved?}
-    G -- No --> E
-    G -- Yes --> H[Complaint resolved]
-```
-
-### Complaint lifecycle
-
-<p align="center">
-  <img src="https://img.shields.io/badge/1-Pending-64748B?style=for-the-badge" alt="Pending" />
-  <img src="https://img.shields.io/badge/2-Assigned-2563EB?style=for-the-badge" alt="Assigned" />
-  <img src="https://img.shields.io/badge/3-In%20Progress-D97706?style=for-the-badge" alt="In Progress" />
-  <img src="https://img.shields.io/badge/4-Resolved-16A34A?style=for-the-badge" alt="Resolved" />
-</p>
-
-1. A student submits an issue with its category, location, description, and optional image.
-2. CampusCare stores the complaint in MySQL.
-3. An administrator reviews the report and assigns it as needed.
-4. The admin updates the status and adds relevant notes.
-5. The student checks the complaint page to see the latest progress.
-
-## 🧰 Built With
-
-| Technology | Purpose |
-|---|---|
-| PHP | Server-side logic, sessions, form processing |
-| MySQL | Users, complaints, assignments, and status data |
-| HTML5 | Semantic page structure |
-| CSS3 | Responsive design, themes, animations |
-| JavaScript | Theme toggle and interface interactions |
-| XAMPP | Local Apache + MySQL development environment |
+### 🛡️ Admin Operations
+- 🔐 Dedicated admin sign-in (`admin_login.php`)
+- 📊 Admin dashboard (`admin.php`) with resolution metrics, student feedback average rating, and **Assets needing replacement** alerts
+- 📋 Complaint management (`manage_complaints.php`) with search, priority/status/category filters, Critical-first sorting, staff assignment dropdown, priority setting, and resolved-lock enforcement
+- 🏛️ Campus facilities management (`manage_facilities.php`) to add, edit, delete, and change facility status (`Available`, `Under Maintenance`, `Closed`)
+- 👥 Staff account management (`manage_staff.php`) to create and activate/deactivate staff accounts
+- ▣ Campus asset management (`assets.php`, `asset.php`) with maintenance logs and automatic replacement flagging
+- ⏰ Automatic SLA overdue notifications checked on admin page loads (`notifications.php`)
 
 ## 🏁 Getting Started
 
 ### Prerequisites
-
-- [XAMPP](https://www.apachefriends.org/) with Apache and MySQL
+- [XAMPP](https://www.apachefriends.org/) with Apache and MySQL (PHP 8+ recommended)
 - A modern web browser
-- A code editor such as VS Code
 
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/campus-complaint-portal.git
-   ```
-
-2. **Move it into XAMPP's web directory**
+### Fresh Installation
+1. Place the project folder inside XAMPP's `htdocs` directory:
    ```text
    C:\xampp\htdocs\campus-complaint-portal\
    ```
+2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
+3. Open `http://localhost/phpmyadmin` and import **`database.sql`**. This creates the `campus_complaint_portal` database, all tables, and the demo accounts.
+4. Check `config.php` and verify the database credentials (`$host`, `$db`, `$user`, `$pass`) match your XAMPP MySQL setup.
+5. Open `http://localhost/campus-complaint-portal/` in your browser.
 
-3. **Start Apache and MySQL** from the XAMPP Control Panel.
+### Upgrading an Existing Database
+- **From v1**: Import **`migration_v2.sql`** and then **`migration_v3.sql`** in `http://localhost/phpmyadmin` against `campus_complaint_portal`.
+- **From v2**: Import **`migration_v3.sql`** in `http://localhost/phpmyadmin` against `campus_complaint_portal` to add the `facilities` table, seed sample facilities, and add `complaints.facility_id`.
 
-4. **Create/import the database**
-   - Open `http://localhost/phpmyadmin`
-   - Create a database if the supplied SQL file does not create one.
-   - Import the project's `database.sql` file.
+## 🔑 Demo Credentials
 
-5. **Check database configuration**
-   - Open the project's database configuration file (for example, `config.php`).
-   - Set the local database host, database name, username, and password to match your XAMPP setup.
+| Role | Login Page | Email | Password |
+|---|---|---|---|
+| **Student** | `login.php` | `student@campus.local` | `password123` |
+| **Staff** | `staff_login.php` | `staff@campus.edu` | `staff123` |
+| **Admin** | `admin_login.php` | `admin@campus.local` | `admin123` |
 
-6. **Open CampusCare**
-   ```text
-   http://localhost/campus-complaint-portal/
-   ```
+> Students registering via `register.php` must use an email ending with `COLLEGE_EMAIL_DOMAIN` (default `@campus.edu`).
 
-> ℹ️ File names and configuration keys can differ by project version. Follow the included setup instructions and use the SQL file present in the repository.
+## ⚙️ Configuration
+
+All configurable application constants live in **`config.php`**:
+
+| Constant | Default | Purpose |
+|---|---|---|
+| `COLLEGE_EMAIL_DOMAIN` | `'@campus.edu'` | Required email domain suffix for student registration |
+| `SLA_HOURS` | `['Critical' => 24, 'High' => 48, 'Medium' => 96, 'Low' => 168]` | Hours before an unresolved complaint triggers an overdue admin notification |
+| `ASSET_REPLACEMENT_COMPLAINT_THRESHOLD` | `3` | Number of complaints within the window that flags an asset for replacement |
+| `ASSET_REPLACEMENT_DAYS` | `90` | Rolling day window used to count recurring asset complaints |
+| `ANONYMOUS_REPORTER_SALT` | `'campuscare_anon_v3_9f4a2c7e'` | Salt used by `reporter_label()` for stable pseudonymous `Anonymous #XXXX` IDs |
 
 ## 🗂️ Project Structure
 
 ```text
 campus-complaint-portal/
 ├── assets/
-│   ├── css/              # Design system and responsive styles
-│   ├── js/               # Theme and interface interactions
-│   └── icons/             # Custom favicon assets (if included)
-├── includes/              # Shared header, navigation, auth helpers
-├── uploads/               # Uploaded complaint images
-├── login.php              # Login page
-├── dashboard.php          # Student dashboard
-├── submit_complaint.php   # Complaint submission
-├── my_complaints.php      # Student complaint list
-├── complaint.php          # Complaint details and tracking
-├── admin.php              # Admin dashboard
-├── manage_complaints.php  # Admin complaint operations
-├── database.sql           # Database schema / seed data (if included)
+│   ├── css/style.css           # Light/dark theme styles and responsive layout
+│   ├── js/app.js               # Theme toggle, toasts, character counter, file picker
+│   └── icons/                  # Favicons and app icons
+├── includes/
+│   ├── auth.php                # Session, role guards, badges, redirects
+│   ├── notifications.php       # Notification helper and SLA overdue checker
+│   ├── assets.php              # Asset stats and replacement evaluation helpers
+│   ├── header.php              # Topbar, notification bell, role-aware sidebar
+│   └── footer.php              # Shared closing layout and toast container
+├── uploads/                    # Uploaded complaint images
+├── index.php                   # Role-based entry redirect
+├── login.php                   # Student sign-in
+├── register.php                # Student registration (college email domain check)
+├── staff_login.php             # Staff sign-in
+├── admin_login.php             # Admin sign-in
+├── logout.php                  # Role-aware logout
+├── dashboard.php               # Student dashboard
+├── facilities.php              # Campus facilities directory & availability filters
+├── submit_complaint.php        # Submit complaint (+ optional facility & asset)
+├── my_complaints.php           # Student complaint list with 5-step indicator
+├── complaint.php               # Complaint details, timeline, verification, reopen, updates
+├── staff.php                   # Staff assigned work queue & progress updates
+├── admin.php                   # Admin dashboard, feedback summary, replacement alerts
+├── manage_complaints.php       # Admin complaint operations & priority sorting
+├── update_status.php           # Admin complaint status, priority & assignment handler
+├── manage_facilities.php       # Admin campus facilities CRUD & status management
+├── manage_staff.php            # Admin staff account creation & activation toggle
+├── assets.php                  # Admin asset list, search/filter & add/edit
+├── asset.php                   # Admin asset details, maintenance logs & linked complaints
+├── notifications.php           # Notification centre & history with pagination
+├── config.php                  # PDO connection, constants & CSRF helpers
+├── database.sql                # Full fresh-install schema + seed accounts & facilities
+├── migration_v2.sql            # Upgrade script for v1 -> v2
+├── migration_v3.sql            # Upgrade script for v2 -> v3 (facilities)
 └── README.md
 ```
-
-*The exact files and folders may vary slightly by version.*
-
-## 🌗 Light & Dark Mode
-
-CampusCare includes separate light and dark color palettes designed for readability. The theme control displays the current mode, and the user's selection is saved in `localStorage` so it can persist between visits in the same browser.
-
-## 🛡️ Security Notes
-
-Before using this project beyond a local demo:
-
-- Change or remove all demo credentials.
-- Use HTTPS in production.
-- Keep database credentials outside public source control where possible.
-- Validate uploaded file type and size on the server; never trust the browser-provided MIME type alone.
-- Restrict uploaded file execution and serve uploads safely.
-- Add CSRF protection to state-changing forms.
-- Apply authorization checks on every student/admin route and complaint record.
-- Use least-privilege database credentials and keep PHP/MySQL updated.
-
-## 🧭 Roadmap
-
-- [ ] Email notifications when complaint status changes
-- [ ] Complaint priority and SLA tracking
-- [ ] Department/team assignment management
-- [ ] Admin activity log
-- [ ] Export filtered complaints to CSV
-- [ ] Optional REST API integration
-
-## 🤝 Contributing
-
-Contributions, suggestions, and bug reports are welcome.
-
-1. Fork the repository.
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m "Add your feature"`
-4. Push the branch and open a pull request.
-
-## 📄 License
-
-Choose and add a license file before redistributing this project publicly. Until then, all rights remain with the repository owner.
-
----
-
-<div align="center">
-
-**Made to help campuses work better, one report at a time.** 🏫
-
-<sub>CampusCare · Campus Complaint Portal</sub>
-
-</div>
